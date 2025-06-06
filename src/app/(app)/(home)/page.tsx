@@ -1,3 +1,3 @@
-export default async function Home() {
-  return <div>Home Page</div>;
+export default function Home() {
+  return <div>Home</div>;
 }
