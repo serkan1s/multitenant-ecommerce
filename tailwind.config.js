@@ -1,0 +1,8 @@
+// tailwind.config.js veya tailwind.config.mjs
+export default {
+  content: ["./src/**/*.{js,ts,jsx,tsx}"],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};
