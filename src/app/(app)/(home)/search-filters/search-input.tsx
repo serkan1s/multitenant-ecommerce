@@ -2,7 +2,10 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ListFilterIcon, SearchIcon } from "lucide-react";
+import { useTRPC } from "@/trpc/client";
+import { useQuery } from "@tanstack/react-query";
+import { BookmarkCheckIcon, ListFilterIcon, SearchIcon } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { CategoriesSidebar } from "./categories-sidebar";
 
@@ -13,6 +16,8 @@ interface Props {
 export const SearchInput = ({ disabled }: Props) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
+  const trpc = useTRPC();
+  const session = useQuery(trpc.auth.session.queryOptions());
   return (
     <div className="flex items-center gap-2 w-full">
       <CategoriesSidebar open={isSidebarOpen} onOpenChance={setIsSidebarOpen} />
@@ -24,7 +29,7 @@ export const SearchInput = ({ disabled }: Props) => {
           disabled={disabled}
         />
       </div>
-      {/* TODO: add categories view all button */}
+
       <Button
         variant={"elevated"}
         className="size-12 shrink-0 flex lg:hidden"
@@ -32,7 +37,14 @@ export const SearchInput = ({ disabled }: Props) => {
       >
         <ListFilterIcon />
       </Button>
-      {/* TODO: add library button */}
+      {session.data?.user && (
+        <Button asChild variant={"elevated"}>
+          <Link href="/library">
+            <BookmarkCheckIcon />
+            Library
+          </Link>
+        </Button>
+      )}
     </div>
   );
 };
