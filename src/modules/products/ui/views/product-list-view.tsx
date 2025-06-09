@@ -26,4 +26,3 @@ export const ProductListView = ({ category }: Props) => {
     </div>
   );
 };
-// code rabbit
