@@ -4,7 +4,7 @@ import { ProductList, ProductListSkeleton } from "../components/product-list";
 import { ProductSort } from "../components/products-sort";
 
 interface Props {
-  category: string;
+  category?: string;
 }
 export const ProductListView = ({ category }: Props) => {
   return (
