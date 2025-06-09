@@ -96,6 +96,6 @@ export const ProductFilters = ({ category }: Props) => {
   );
 };
 
-export const ProductListSkeleton = () => {
+export const ProductFilterSkeleton = () => {
   return <div>Loading..</div>;
 };
