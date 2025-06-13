@@ -33,7 +33,7 @@ export const CheckoutItem = ({
       <div className="overflow-hidden border-r">
         <div className="relative aspect-square h-full">
           <Image
-            src={imageUrl || "/placeholer.png"}
+            src={imageUrl || "/placeholder.png"}
             alt={name}
             fill
             className="object-cover"
