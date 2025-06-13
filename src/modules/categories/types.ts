@@ -4,4 +4,3 @@ import type { AppRouter } from "@/trpc/routers/_app";
 
 export type CategoiesGetManyOutput =
   inferRouterOutputs<AppRouter>["categories"]["getMany"];
-export type CategoiesGetManyOutputSingle = CategoiesGetManyOutput[0];
