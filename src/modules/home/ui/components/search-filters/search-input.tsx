@@ -4,7 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTRPC } from "@/trpc/client";
 import { useQuery } from "@tanstack/react-query";
-import { BookmarkCheckIcon, ListFilterIcon, SearchIcon } from "lucide-react";
+import {
+  BookmarkCheckIcon,
+  Icon,
+  ListFilterIcon,
+  SearchIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { CategoriesSidebar } from "./categories-sidebar";
@@ -39,7 +44,7 @@ export const SearchInput = ({ disabled }: Props) => {
       </Button>
       {session.data?.user && (
         <Button asChild variant={"elevated"}>
-          <Link href="/library">
+          <Link prefetch href="/library">
             <BookmarkCheckIcon />
             Library
           </Link>
