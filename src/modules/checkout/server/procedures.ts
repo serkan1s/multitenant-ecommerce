@@ -1,5 +1,6 @@
 import { PLATFORM_FEE_PERCENTAGE } from "@/constants";
 import { stripe } from "@/lib/stripe";
+import { generateTenantURL } from "@/lib/utils";
 import { Media, Tenant } from "@/payload-types";
 import {
   baseProcedure,
