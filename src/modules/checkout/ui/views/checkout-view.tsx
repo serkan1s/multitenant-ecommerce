@@ -38,7 +38,7 @@ export const CheckoutView = ({ tenantSlug }: Props) => {
       },
       onError: (error) => {
         if (error.data?.code === "UNAUTHORIZED") {
-          router.push("/sign-in");
+          router.push(`${process.env.NEXT_PUBLIC_APP_URL}/sign-in`);
         }
         toast.error(error.message);
       },
