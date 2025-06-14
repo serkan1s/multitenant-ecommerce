@@ -1,6 +1,7 @@
 "use client";
 
 import { DEFAULT_BG_COLOR } from "@/modules/home/constants";
+import { useProductsFilters } from "@/modules/products/hooks/use-products-filters";
 import { useTRPC } from "@/trpc/client";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
@@ -9,6 +10,7 @@ import { Categories } from "./categories";
 import { SearchInput } from "./search-input";
 
 export const SearchFilters = () => {
+  const [filters, setFilters] = useProductsFilters();
   const trpc = useTRPC();
   const { data } = useSuspenseQuery(trpc.categories.getMany.queryOptions());
 
@@ -36,7 +38,14 @@ export const SearchFilters = () => {
       }}
     >
       <div>
-        <SearchInput />
+        <SearchInput
+          defaultValue={filters.search}
+          onChange={(value) =>
+            setFilters({
+              search: value,
+            })
+          }
+        />
       </div>
       <div className="hidden lg:block">
         <Categories data={data} />
