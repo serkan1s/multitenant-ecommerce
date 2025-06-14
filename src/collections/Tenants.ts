@@ -6,12 +6,10 @@ export const Tenants: CollectionConfig = {
   access: {
     read: () => true,
     create: ({ req }) => isSuperAdmin(req.user),
-    update: ({ req }) => isSuperAdmin(req.user),
     delete: ({ req }) => isSuperAdmin(req.user),
   },
   admin: {
     useAsTitle: "slug",
-    hidden: ({ user }) => !isSuperAdmin(user),
   },
   fields: [
     {
