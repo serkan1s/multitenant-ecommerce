@@ -63,5 +63,69 @@ export const Tenants: CollectionConfig = {
           "You cannot crete products until you submit your Stripe details",
       },
     },
+    {
+      name: "customDomain",
+      type: "text",
+      unique: true,
+      hooks: {
+        beforeChange: [
+          async ({ value, previousValue, originalDoc }) => {
+            const token = process.env.VERCEL_API_TOKEN;
+            const projectName = "prj_dl9NN8RxAS8nZlWQgx2DkBHJcU3V";
+
+            const oldDomain = previousValue || originalDoc?.customDomain;
+
+            // Eğer domain değişmişse
+            if (value !== oldDomain) {
+              // 1. Eski domain varsa sil
+              if (oldDomain) {
+                const deleteRes = await fetch(
+                  `https://api.vercel.com/v9/projects/${projectName}/domains/${oldDomain}`,
+                  {
+                    method: "DELETE",
+                    headers: {
+                      Authorization: `Bearer ${token}`,
+                    },
+                  }
+                );
+
+                const deleteData = await deleteRes.json();
+
+                if (!deleteRes.ok && deleteData?.error?.code !== "not_found") {
+                  throw new Error(
+                    `Vercel eski domain silme hatası: ${deleteData?.error?.message || "Bilinmeyen hata"}`
+                  );
+                }
+              }
+
+              // 2. Yeni domain varsa ekle
+              if (value) {
+                const res = await fetch(
+                  `https://api.vercel.com/v10/projects/${projectName}/domains`,
+                  {
+                    method: "POST",
+                    headers: {
+                      Authorization: `Bearer ${token}`,
+                      "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ name: value }),
+                  }
+                );
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                  throw new Error(
+                    `Vercel domain ekleme hatası: ${data?.error?.message || "Bilinmeyen hata"}`
+                  );
+                }
+              }
+            }
+
+            return value;
+          },
+        ],
+      },
+    },
   ],
 };

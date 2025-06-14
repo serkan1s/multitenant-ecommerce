@@ -177,6 +177,7 @@ export interface Tenant {
    * You cannot crete products until you submit your Stripe details
    */
   stripeDetailsSubmitted?: boolean | null;
+  customDomain?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -501,6 +502,7 @@ export interface TenantsSelect<T extends boolean = true> {
   image?: T;
   stripeAccountId?: T;
   stripeDetailsSubmitted?: T;
+  customDomain?: T;
   updatedAt?: T;
   createdAt?: T;
 }
