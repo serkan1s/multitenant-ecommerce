@@ -8,8 +8,11 @@ const headers = {
   "Content-Type": "application/json",
 };
 
+// Nokta karakterlerini alt çizgi ile değiştirir
+const encodeDomainKey = (domain: string) => domain.replace(/\./g, "_");
+
 export const addDomain = async (domain: string, tenantSlug: string) => {
-  // 1. Add domain to project
+  // 1. Add domain to Vercel project
   const res = await fetch(
     `https://api.vercel.com/v10/projects/${projectName}/domains`,
     {
@@ -27,7 +30,9 @@ export const addDomain = async (domain: string, tenantSlug: string) => {
     );
   }
 
-  // 2. Add domain to Edge Config
+  // 2. Add domain to Edge Config (key encode edilmiş)
+  const encodedKey = encodeDomainKey(domain);
+
   const edgeRes = await fetch(edgeConfigUrl, {
     method: "PATCH",
     headers,
@@ -35,7 +40,7 @@ export const addDomain = async (domain: string, tenantSlug: string) => {
       items: [
         {
           operation: "upsert",
-          key: domain,
+          key: encodedKey,
           value: tenantSlug,
         },
       ],
@@ -52,7 +57,7 @@ export const addDomain = async (domain: string, tenantSlug: string) => {
 };
 
 export const deleteDomain = async (oldDomain: string) => {
-  // 1. Remove domain from project
+  // 1. Remove domain from Vercel project
   const deleteRes = await fetch(
     `https://api.vercel.com/v9/projects/${projectName}/domains/${oldDomain}`,
     {
@@ -69,7 +74,9 @@ export const deleteDomain = async (oldDomain: string) => {
     );
   }
 
-  // 2. Remove domain from Edge Config
+  // 2. Remove domain from Edge Config (encoded key)
+  const encodedKey = encodeDomainKey(oldDomain);
+
   const edgeDeleteRes = await fetch(edgeConfigUrl, {
     method: "PATCH",
     headers,
@@ -77,7 +84,7 @@ export const deleteDomain = async (oldDomain: string) => {
       items: [
         {
           operation: "delete",
-          key: oldDomain,
+          key: encodedKey,
         },
       ],
     }),

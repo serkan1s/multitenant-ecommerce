@@ -1,33 +1,28 @@
 import { get } from "@vercel/edge-config";
 import { NextRequest, NextResponse } from "next/server";
+
 export const config = {
-  matcher: [
-    /*
-     * Match all paths except for:
-     * 1. /api routes
-     * 2. /_next (Next.js internals)
-     * 3. /_static (inside /public)
-     * 4. all root files inside /public (e.g. /favicon.ico)
-     */
-    "/((?!api/|_next/|_static/|_vercel|media/|[\\w-]+\\.\\w+).*)",
-  ],
+  matcher: ["/((?!api/|_next/|_static/|_vercel|media/|[\\w-]+\\.\\w+).*)"],
 };
 
 export default async function middleware(req: NextRequest) {
   const url = req.nextUrl;
-
   const hostname = req.headers.get("host") || "";
 
   const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN;
 
-  if (hostname.endsWith(`.${rootDomain}`)) {
+  // Subdomain tabanlı (örnek: tenant1.example.com)
+  if (rootDomain && hostname.endsWith(`.${rootDomain}`)) {
     const tenantSlug = hostname.replace(`.${rootDomain}`, "");
     return NextResponse.rewrite(
       new URL(`/tenants/${tenantSlug}${url.pathname}`, req.url)
     );
   }
 
-  const tenantSlug = await get(hostname);
+  // Custom domain tabanlı (örnek: myshop.com → tenant1)
+  const edgeKey = hostname.replace(/\./g, "_"); // Nokta yerine alt çizgi
+  const tenantSlug = await get(edgeKey);
+
   if (tenantSlug) {
     return NextResponse.rewrite(
       new URL(`/tenants/${tenantSlug}${url.pathname}`, req.url)
