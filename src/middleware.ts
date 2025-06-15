@@ -1,5 +1,5 @@
+import { get } from "@vercel/edge-config";
 import { NextRequest, NextResponse } from "next/server";
-
 export const config = {
   matcher: [
     /*
@@ -26,5 +26,13 @@ export default async function middleware(req: NextRequest) {
       new URL(`/tenants/${tenantSlug}${url.pathname}`, req.url)
     );
   }
+
+  const tenantSlug = await get(hostname);
+  if (tenantSlug) {
+    return NextResponse.rewrite(
+      new URL(`/tenants/${tenantSlug}${url.pathname}`, req.url)
+    );
+  }
+
   return NextResponse.next();
 }
